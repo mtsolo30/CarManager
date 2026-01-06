@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="TOP_CENTER" spacing="20.0" styleClass="card-pane" stylesheets="@../styles/styles.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.carmanager.controllers.SettingsController">
+    <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+    </padding>
+
+    <Label styleClass="label-header" text="الإعدادات" />
+
+    <!-- Backup Settings Section -->
+    <VBox alignment="TOP_CENTER" spacing="15">
+        <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="إعدادات النسخ الاحتياطي" />
+        <Separator />
+        
+        <GridPane alignment="TOP_CENTER" hgap="15" vgap="15">
+            <Label text="مسار النسخ الاحتياطي:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <HBox alignment="CENTER_LEFT" spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                <TextField fx:id="backupPathField" editable="false" minWidth="400.0" promptText="اختر المسار..." HBox.hgrow="ALWAYS" />
+                <Button onAction="#handleBrowseBackupPath" text="استعراض" />
+            </HBox>
+
+            <Label GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <HBox alignment="CENTER_LEFT" spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <Label fx:id="backupStatusLabel" style="-fx-text-fill: green;" text="" />
+            </HBox>
+            <Button onAction="#handleManualBackup" styleClass="button-secondary" text="نسخ احتياطي الآن" GridPane.columnIndex="2" />
+ 
+         <columnConstraints>
+            <ColumnConstraints />
+            <ColumnConstraints />
+            <ColumnConstraints />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
+        </GridPane>
+    </VBox>
+
+    <!-- Google Drive Settings Section -->
+    <VBox alignment="TOP_CENTER" spacing="15">
+        <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Google Drive" />
+        <Separator />
+        
+        <GridPane alignment="TOP_CENTER" hgap="15" vgap="15">
+            <CheckBox fx:id="googleDriveCheckBox" text="تفعيل النسخ الاحتياطي إلى Google Drive" GridPane.columnIndex="0" GridPane.columnSpan="2" GridPane.rowIndex="0" />
+            
+            <Label text="مسار مجلد Google Drive:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <HBox alignment="CENTER_LEFT" spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                <TextField fx:id="googleDrivePathField" editable="false" minWidth="400.0" promptText="مثال: C:\Users\YourName\Google Drive\CarManagerBackup" HBox.hgrow="ALWAYS" />
+                <Button onAction="#handleBrowseGoogleDrivePath" text="استعراض" />
+            </HBox>
+
+            <Label GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <Label fx:id="googleDriveStatusLabel" style="-fx-text-fill: gray; -fx-font-size: 12px;" text="ملاحظة: يتطلب تثبيت Google Drive Desktop" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+         <columnConstraints>
+            <ColumnConstraints />
+            <ColumnConstraints />
+         </columnConstraints>
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
+        </GridPane>
+    </VBox>
+
+    <!-- Save Button -->
+    <HBox alignment="CENTER" spacing="20" style="-fx-padding: 20 0 0 0;">
+        <Button onAction="#handleSaveSettings" prefWidth="150" text="حفظ الإعدادات" />
+        <Button onAction="#handleResetToDefault" styleClass="button-secondary" text="استعادة الافتراضي" />
+    </HBox>
+</VBox>

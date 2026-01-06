@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="TOP_CENTER" spacing="25.0" styleClass="card-pane" stylesheets="@../styles/styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.carmanager.controllers.AboutController">
+    <padding>
+        <Insets bottom="40.0" left="40.0" right="40.0" top="40.0" />
+    </padding>
+
+    <Label styleClass="label-header" text="حول البرنامج" />
+
+    <Separator />
+
+    <VBox alignment="CENTER" spacing="20.0" style="-fx-padding: 30 0 30 0;">
+        
+        <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;" text="مدير السيارات" />
+        
+        <VBox alignment="CENTER" spacing="15.0" style="-fx-background-color: #f8f9fa; -fx-background-radius: 10; -fx-padding: 25;">
+            
+            <Label style="-fx-font-size: 16px; -fx-text-fill: #34495e;" text="تم انشاء البرنامج من طرف">
+                <font>
+                    <Font name="System Bold" size="16.0" />
+                </font>
+            </Label>
+            
+            <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #3498db;" text="MTPos Naam" />
+            
+            <Separator style="-fx-padding: 10 0 10 0;" />
+            
+            <Label style="-fx-font-size: 16px; -fx-text-fill: #34495e;" text="رقم الهاتف:">
+                <font>
+                    <Font name="System Bold" size="16.0" />
+                </font>
+            </Label>
+            
+            <Label style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #27ae60;" text="0660336701" />
+            
+        </VBox>
+        
+    </VBox>
+
+    <Separator />
+
+    <Label style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;" text="جميع الحقوق محفوظة © 2025" />
+
+</VBox>

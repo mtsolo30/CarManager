@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.BorderPane?>
+
+<BorderPane prefHeight="700.0" prefWidth="1000.0" stylesheets="@../styles/styles.css" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.carmanager.controllers.MainController">
+   <center>
+      <TabPane fx:id="mainTabPane" nodeOrientation="RIGHT_TO_LEFT" tabClosingPolicy="UNAVAILABLE">
+        <tabs>
+           <Tab text="تسجيل سيارة جديدة" fx:id="addCarTab">
+              <!-- Content loaded dynamically or included -->
+              <content>
+                 <fx:include source="AddCarView.fxml"/>
+              </content>
+           </Tab>
+           <Tab text="البحث وإدارة المبيعات" fx:id="searchTab">
+              <content>
+                 <fx:include source="SearchView.fxml"/>
+              </content>
+           </Tab>
+           <Tab text="الإعدادات" fx:id="settingsTab">
+              <content>
+                 <fx:include source="SettingsView.fxml"/>
+              </content>
+           </Tab>
+           <Tab text="حول البرنامج" fx:id="aboutTab">
+              <content>
+                 <fx:include source="AboutView.fxml"/>
+              </content>
+           </Tab>
+        </tabs>
+      </TabPane>
+   </center>
+</BorderPane>

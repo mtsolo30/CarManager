@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" nodeOrientation="RIGHT_TO_LEFT" spacing="20.0" styleClass="root" stylesheets="@../styles/styles.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.carmanager.controllers.AddCarController">
+    <padding>
+        <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+    </padding>
+
+    <VBox maxWidth="650" minWidth="400.0" spacing="20" styleClass="card-pane">
+        <Label fx:id="headerLabel" styleClass="label-header" text="إدخال بيانات سيارة جديدة" />
+        
+        <GridPane hgap="15" vgap="15">
+            <columnConstraints>
+                <ColumnConstraints hgrow="NEVER" minWidth="100" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+
+            <Label text="الرقم التسلسلي:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+            <TextField fx:id="serialField" promptText="MG45-584887..." GridPane.columnIndex="1" GridPane.rowIndex="0" />
+            
+            <Label text="نوع المركبة:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+            <TextField fx:id="makeField" promptText="Toyota, BMW..." GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            
+            <Label text="البائع:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+            <TextField fx:id="sellerField" promptText="اسم البائع" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            
+            <Label text="تاريخ الدخول:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+            <DatePicker fx:id="entryDatePicker" maxWidth="200" prefWidth="200" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            
+            <Label text="ملف PDF:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+            <HBox alignment="CENTER_LEFT" spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="4">
+                <Button onAction="#handleChoosePdf" text="اختر ملف" />
+                <Label fx:id="pdfLabel" text="لم يتم اختيار ملف" textFill="#777" />
+            </HBox>
+         <rowConstraints>
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+            <RowConstraints />
+         </rowConstraints>
+        </GridPane>
+
+        <HBox alignment="CENTER" spacing="20" style="-fx-padding: 20 0 0 0;">
+             <Button onAction="#handleSaveCar" prefHeight="40" prefWidth="150" text="حفظ السيارة" />
+             <Button onAction="#handleClear" styleClass="button-danger" text="مسح الحقول" />
+        </HBox>
+    </VBox>
+</VBox>

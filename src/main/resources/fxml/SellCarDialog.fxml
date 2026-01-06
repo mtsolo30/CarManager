@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" minWidth="500.0" nodeOrientation="RIGHT_TO_LEFT" spacing="15.0" styleClass="card-pane" stylesheets="@../styles/styles.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.carmanager.controllers.SaleController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <Label styleClass="label-header" text="إتمام عملية البيع" />
+    <Label fx:id="carInfoLabel" style="-fx-font-weight: bold;" text="السيارة: ..." />
+
+    <GridPane hgap="15" vgap="15">
+        <Label text="الزبون / المشتري:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+        <TextField fx:id="customerField" promptText="اسم المشتري" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+        <Label text="بطاقة التعريف (PDF):" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+        <HBox alignment="CENTER_LEFT" spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="1">
+             <Button onAction="#handleUploadId" text="تحميل بطاقة" />
+             <Label fx:id="idPdfLabel" text="غير محدد" />
+        </HBox>
+
+        <Label text="تاريخ البيع:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+        <DatePicker fx:id="saleDatePicker" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+        <Label text="الوكالة:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+        <CheckBox fx:id="agencyCheck" text="نعم" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+
+        <Label text="حالة الوكالة:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+        <ComboBox fx:id="agencyStatusCombo" promptText="اختر الحالة" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+      <columnConstraints>
+         <ColumnConstraints minWidth="150.0" />
+         <ColumnConstraints />
+      </columnConstraints>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
+    </GridPane>
+
+    <HBox alignment="CENTER" spacing="20" style="-fx-padding: 10 0 0 0;">
+        <Button onAction="#handleTransferOwnership" prefWidth="150" styleClass="button-info" text="نقل الملكية" />
+    </HBox>
+
+    <HBox alignment="CENTER" spacing="20" style="-fx-padding: 10 0 0 0;">
+        <Button onAction="#handleConfirmSale" prefWidth="150" text="حفظ وإتمام البيع" />
+        <Button onAction="#handleCancel" styleClass="button-secondary" text="إلغاء" />
+    </HBox>
+</VBox>

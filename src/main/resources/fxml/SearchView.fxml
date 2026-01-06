@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.carmanager.controllers.SearchController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+
+    <!-- Search Section -->
+    <HBox alignment="CENTER_LEFT" spacing="15" styleClass="card-pane">
+        <Label style="-fx-font-weight: bold;" text="بحث:" />
+        <TextField fx:id="searchField" promptText="ادخل الرقم التسلسلي، النوع، أو الاسم..." HBox.hgrow="ALWAYS" />
+        <ComboBox fx:id="statusCombo" minWidth="200.0" prefWidth="220.0" />
+        <!-- Search is now automatic -->
+        <Button onAction="#handleRefresh" styleClass="button-secondary" text="تحديث القائمة" />
+    </HBox>
+
+    <!-- Results Table -->
+    <TableView fx:id="carsTable" VBox.vgrow="ALWAYS">
+        <columns>
+
+            <TableColumn fx:id="colActions" maxWidth="1.7976931348623157E308" minWidth="100.0" prefWidth="250" style="-fx-alignment: CENTER;" text="الإجراءات" />
+            <TableColumn fx:id="colSerial" maxWidth="1.7976931348623157E308" minWidth="100.0" prefWidth="200.0" text="الرقم التسلسلي" />
+            <TableColumn fx:id="colMake" maxWidth="1.7976931348623157E308" minWidth="100.0" prefWidth="150.0" text="المركبة" />
+            <TableColumn fx:id="colSeller" maxWidth="1.7976931348623157E308" minWidth="80.0" prefWidth="180.0" text="البائع" />
+            <TableColumn fx:id="colEntryDate" maxWidth="1.7976931348623157E308" minWidth="80.0" prefWidth="120.0" text="تاريخ الدخول" />
+            <TableColumn fx:id="colStatus" maxWidth="1.7976931348623157E308" minWidth="120.0" prefWidth="200.0" text="الحالة" /> <!-- New / Sold -->
+            <TableColumn fx:id="colCustomer" maxWidth="1.7976931348623157E308" minWidth="180.0" prefWidth="300.0" text="المشتري" />
+            <TableColumn fx:id="colSaleDate" maxWidth="1.7976931348623157E308" minWidth="80.0" prefWidth="100.0" text="تاريخ البيع" />
+        </columns>
+    </TableView>
+
+    <!-- Actions -->
+    <!-- Actions removed (moved to table) -->
+</VBox>

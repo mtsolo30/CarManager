@@ -1,0 +1,2 @@
+Loaded Font Family: Noto Naskh Arabic Medium
+PathService: Application Home set to: C:\Users\MTN\Antigravity\CarManager
